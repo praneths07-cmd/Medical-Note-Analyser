@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Note Classifier</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#3b82f6"/>
+          <path d="M16 7v18M7 16h18" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="5" stroke="white" stroke-width="2"/>
+        </svg>
+        <div>
+          <span class="logo-title">MedNLP Classifier</span>
+          <span class="logo-sub">Clinical Note Analysis</span>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-blue">NER Pipeline</span>
+        <span class="badge badge-green">Phenotype Detection</span>
+        <span class="badge badge-purple">MIMIC-III Inspired</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Left Panel -->
+    <section class="panel panel-left">
+      <div class="panel-header">
+        <h2>Clinical Note Input</h2>
+        <p>Paste or type an EHR clinical note below</p>
+      </div>
+
+      <!-- Sample Notes -->
+      <div class="sample-bar">
+        <span class="sample-label">Load sample:</span>
+        <button class="sample-btn" data-key="cardiac">Cardiac</button>
+        <button class="sample-btn" data-key="diabetes">Diabetes</button>
+        <button class="sample-btn" data-key="neuro">Neurological</button>
+        <button class="sample-btn" data-key="sepsis">Sepsis</button>
+      </div>
+
+      <textarea
+        id="noteInput"
+        class="note-textarea"
+        placeholder="Enter clinical note here...&#10;&#10;Example: Patient presents with chest pain, shortness of breath, and history of hypertension..."
+        spellcheck="false"
+      ></textarea>
+
+      <div class="input-footer">
+        <span id="charCount" class="char-count">0 characters</span>
+        <div class="btn-group">
+          <button id="clearBtn" class="btn btn-ghost">Clear</button>
+          <button id="analyzeBtn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            Analyze Note
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel -->
+    <section class="panel panel-right" id="resultsPanel">
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" stroke="#e2e8f0" stroke-width="2"/>
+          <path d="M32 18v14l8 8" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="4" fill="#e2e8f0"/>
+        </svg>
+        <h3>No analysis yet</h3>
+        <p>Enter a clinical note and click "Analyze Note" to extract entities and detect phenotypes.</p>
+      </div>
+
+      <!-- Results (hidden until analysis) -->
+      <div id="results" class="results hidden">
+
+        <!-- Stats Row -->
+        <div class="stats-row" id="statsRow"></div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="highlighted">Highlighted Note</button>
+          <button class="tab" data-tab="entities">Entities</button>
+          <button class="tab" data-tab="phenotypes">Phenotypes</button>
+        </div>
+
+        <!-- Tab: Highlighted Note -->
+        <div class="tab-content active" id="tab-highlighted">
+          <div class="legend">
+            <span class="legend-item"><mark class="ent-symptom">Symptom</mark></span>
+            <span class="legend-item"><mark class="ent-condition">Condition</mark></span>
+            <span class="legend-item"><mark class="ent-medication">Medication</mark></span>
+            <span class="legend-item"><mark class="ent-procedure">Procedure</mark></span>
+          </div>
+          <div class="highlighted-text" id="highlightedText"></div>
+        </div>
+
+        <!-- Tab: Entities -->
+        <div class="tab-content hidden" id="tab-entities">
+          <div class="entity-grid" id="entityGrid"></div>
+        </div>
+
+        <!-- Tab: Phenotypes -->
+        <div class="tab-content hidden" id="tab-phenotypes">
+          <div id="phenotypeList"></div>
+        </div>
+
+      </div>
+
+      <!-- Loading -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Analyzing clinical note...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Inspired by Vanderbilt's NLP research on 2.8M clinical notes &bull; MIMIC-III EHR dataset &bull; NLP Subject Project</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
